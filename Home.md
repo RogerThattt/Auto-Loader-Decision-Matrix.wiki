@@ -1,9 +1,17 @@
-Welcome to the Auto-Loader-Decision-Matrix wiki!
-
 <html>
 <body>
-<!--StartFragment--><h3 data-start="154" data-end="203">✅ Enhanced Ingestion Strategy Decision Matrix</h3>
-<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
+<!--StartFragment--><html><head></head><body><p>Here is the <strong>enhanced automated decision matrix</strong> with added columns for:</p>
+<ul>
+<li>
+<p>✅ <strong>"Auto Loader: Yes/No"</strong></p>
+</li>
+<li>
+<p>💬 <strong>"Comments"</strong> (technical rationale)</p>
+</li>
+</ul>
+<hr>
+<h3>✅ Enhanced Ingestion Strategy Decision Matrix</h3>
+
 Criteria | Auto Loader | Batch Read | JDBC | Event Ingestion (Kafka/Kinesis) | Auto Loader: Yes/No | 💬 Comments
 -- | -- | -- | -- | -- | -- | --
 Source Type | Cloud storage (S3/ADLS/GCS) | Cloud/on-prem storage | RDBMS | Pub/Sub/event queues | ✅ Yes | Auto Loader is designed for file-based ingestion in cloud object stores
@@ -21,6 +29,40 @@ Supports Backfill of Historical Files | ⚠️ Limited | ✅ Yes | ✅ Yes | ❌
 Ideal for Manual or Infrequent Uploads | ❌ Overkill | ✅ Yes | ✅ Yes | ❌ No | ❌ No | Batch is simpler for rarely uploaded files (e.g. monthly XLS uploads)
 Used in DLT Pipelines | ✅ Fully supported | ✅ Supported | ⚠️ JDBC ingestion step needed | ⚠️ Requires connector | ✅ Yes | Auto Loader integrates well into Bronze layer of Delta Live Tables
 
-</div></div><!--EndFragment-->
+
+<hr>
+<h2>🔍 Summary: When to Use Auto Loader</h2>
+<p>✅ <strong>Yes</strong>, use Auto Loader when:</p>
+<ul>
+<li>
+<p>Data lands frequently in cloud object storage</p>
+</li>
+<li>
+<p>You need streaming or micro-batch latency</p>
+</li>
+<li>
+<p>You expect schema evolution</p>
+</li>
+<li>
+<p>You need scalable ingestion with high file counts</p>
+</li>
+</ul>
+<p>❌ <strong>No</strong>, avoid Auto Loader when:</p>
+<ul>
+<li>
+<p>Data is in RDBMS or event buses (Kafka)</p>
+</li>
+<li>
+<p>You’re doing a one-time bulk backfill</p>
+</li>
+<li>
+<p>The data is manually uploaded infrequently</p>
+</li>
+<li>
+<p>Files reside on-prem or in unsupported storage systems</p>
+</li>
+</ul>
+<hr>
+
 </body>
 </html>
